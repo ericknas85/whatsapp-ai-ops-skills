@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WhatsApp Stateful Conversation Record",
+  "description": "Minimal persistent state schema for Make.com Data Store, Supabase, Airtable, or Google Sheets.",
+  "type": "object",
+  "required": ["phone", "state", "ai_paused", "last_msg_at"],
+  "properties": {
+    "phone": {
+      "type": "string",
+      "description": "Customer phone in E.164 format (e.g., 5511999999999)"
+    },
+    "state": {
+      "type": "string",
+      "enum": ["NEW", "QUALIFYING", "SCHEDULING", "AWAITING_CONFIRMATION", "HUMAN_HANDOFF", "CLOSED"]
+    },
+    "ai_paused": {
+      "type": "boolean",
+      "default": false,
+      "description": "Kill-switch: when true, AI never replies until a human resets it."
+    },
+    "opted_out": {
+      "type": "boolean",
+      "default": false,
+      "description": "LGPD/Anti-ban suppression flag triggered by SAIR/STOP."
+    },
+    "buffer_text": {
+      "type": "string",
+      "default": "",
+      "description": "Concatenated fragmented messages waiting for the 10-12s debounce window."
+    },
+    "last_msg_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "failed_attempts": {
+      "type": "integer",
+      "default": 0,
+      "description": "Trigger HUMAN_HANDOFF when >= 2."
+    },
+    "context_json": {
+      "type": "object",
+      "description": "Structured business fields collected so far (name, intent, preferred_date, service)."
+    },
+    "history_summary": {
+      "type": "string",
+      "description": "Rolling summary of the last 6-8 turns to control LLM token cost."
+    }
+  }
+}

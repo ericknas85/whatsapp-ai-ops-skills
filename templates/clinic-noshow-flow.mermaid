@@ -1,0 +1,13 @@
+flowchart TD
+    A[Appointment Created in Calendar/CRM] --> B[Wait until D-2 09:00]
+    B --> C[Send Prep + Confirm Msg: Reply 1 Confirm / 2 Reschedule / 3 Cancel]
+    C --> D{Reply Received?}
+    D -- "1 Confirm" --> E[Update Status: Confirmed]
+    E --> F[Wait until T-2h -> Send Maps/Link]
+    D -- "2 Reschedule" --> G[Offer 2-3 Open Slots or Alert Reception]
+    D -- "3 Cancel" --> H[Update Status: Canceled]
+    H --> I[Trigger Waitlist: Notify Next 3 Leads]
+    D -- No Reply by D-1 09:00 --> J[Send Polite D-1 Reminder]
+    J --> K{Reply?}
+    K -- Yes --> D
+    K -- No --> L[Flag Reception for Manual Call]
