@@ -1,6 +1,6 @@
 ---
 name: whatsapp-antiban-guard
-description: Audits WhatsApp automation flows, outbound campaigns, and API architectures (Official WABA vs. Z-API / Evolution API) to prevent number bans, Meta quality drops, and account suspension. Use when planning WhatsApp broadcasts, onboarding a new business number, or troubleshooting Meta blocks.
+description: Audits WhatsApp automation flows, outbound campaigns, and API architectures (Official WABA vs. Z-API / Evolution API) to prevent number bans, Meta quality drops, and account suspension. Make sure to use this skill whenever a user mentions WhatsApp broadcasts, number warmup, Meta blocks, Z-API, Evolution API, or fears losing their business WhatsApp number.
 ---
 
 # WhatsApp Anti-Ban Guard (`whatsapp-antiban-guard`)
@@ -43,3 +43,15 @@ Output a clear Markdown table:
 - Sending identical copy-pasted promotional messages to cold lists on an unofficial gateway.
 - Firing messages every 1 second without randomized delays or active hours (respect 08:00-20:00 local time).
 - Ignoring the 24-hour customer service window on Official WABA.
+
+## Bundled Templates
+
+Read `../../templates/anti-ban-checklist.md` before finalizing your audit so every pre-launch safeguard is verified.
+
+## Concrete Example
+
+**User Input:** "We bought a new SIM card yesterday and want to connect Evolution API to send 500 promo messages to a cold list."
+
+**Expected Output Summary:**
+1. Critical Risk alert: high probability of instant Meta ban (cold list + un-warmed SIM + unofficial gateway).
+2. Action plan: stop blast, apply 14-day warmup cap (10-15 msgs/day on Days 1-3), separate campaign number, require opt-in + `SAIR` opt-out, or migrate outbound > 150/day to Official WABA templates.

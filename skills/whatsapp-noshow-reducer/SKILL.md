@@ -1,6 +1,6 @@
 ---
 name: whatsapp-noshow-reducer
-description: Builds automated WhatsApp appointment confirmation, rescheduling, exam/visit prep, and waitlist recovery flows to cut no-show rates for clinics, real estate agencies, and service SMBs. Use when designing appointment reminders, reducing missed visits, or automating schedule management over WhatsApp.
+description: Builds automated WhatsApp appointment confirmation, rescheduling, exam/visit prep, and waitlist recovery flows to cut no-show rates for clinics, real estate agencies, and service SMBs. Make sure to use this skill whenever a user wants to reduce missed appointments, automate schedule reminders, send exam prep, or refill canceled slots via WhatsApp.
 ---
 
 # WhatsApp No-Show Reducer (`whatsapp-noshow-reducer`)
@@ -38,3 +38,16 @@ Define the exact status updates (`Scheduled` -> `Confirmed` / `Reschedule_Reques
 - Sending confirmation requests at 10 PM or 6 AM (respect business hours).
 - Leaving a `2 - Reschedule` reply unanswered for hours (immediately offer 2-3 open slots or alert reception).
 - Sending prep instructions only 1 hour before an exam that requires 8-hour fasting.
+
+## Bundled Templates
+
+Reference `../../templates/clinic-noshow-flow.mermaid` for the complete D-2 / D-1 / T-2h and waitlist recovery flow.
+
+## Concrete Example
+
+**User Input:** "Our medical clinic in Sao Paulo has a 25% no-show rate on exams and reception spends all morning calling patients."
+
+**Expected Output Summary:**
+1. 3-touch cadence (`D-2` prep + 1/2/3 confirm, `D-1` reminder for non-responders, `T-2h` Maps link).
+2. Instant waitlist trigger notifying top 3 waiting patients on reply `3` (Cancel).
+3. 4 Power BI KPIs: confirmation rate, no-show drop, reschedule recovery, and waitlist fill rate.

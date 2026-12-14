@@ -1,6 +1,6 @@
 ---
 name: whatsapp-stateful-flow
-description: Architects stateful, multi-turn WhatsApp AI conversations with message buffering (debounce for fragmented messages), state machine schemas, Make.com Data Store / DB memory, and clean human handoff triggers. Use when designing WhatsApp AI agents that must handle real users sending multiple short messages or audios in a row without breaking context.
+description: Architects stateful, multi-turn WhatsApp AI conversations with message buffering (debounce for fragmented messages), state machine schemas, Make.com Data Store / DB memory, and clean human handoff triggers. Make sure to use this skill whenever a user builds a WhatsApp chatbot or AI agent and needs to handle fragmented texts/audios, conversation memory, or pausing the bot when a human replies.
 ---
 
 # WhatsApp Stateful Flow (`whatsapp-stateful-flow`)
@@ -45,3 +45,16 @@ Define explicit triggers that set `ai_paused = true` and alert the team:
 - Triggering an LLM call on every single "Oi" / "Tudo bem?" / "Queria saber..." message separately (burns 5x Make ops and annoys the customer).
 - Passing unlimited raw chat history into every prompt without summarization.
 - Forgetting a timeout/resume rule to unpause `ai_paused` after a human closes the ticket.
+
+## Bundled Templates
+
+Reference `../../templates/state-machine-schema.json` when outputting the persistent conversation storage schema.
+
+## Concrete Example
+
+**User Input:** "Our WhatsApp AI bot replies 4 times whenever a Brazilian customer sends 'Oi', 'Tudo bem?', 'Qual o preço?', and an audio in a row."
+
+**Expected Output Summary:**
+1. Mermaid state diagram (`NEW -> QUALIFYING -> HUMAN_HANDOFF`).
+2. 10-12s debounce buffer pattern using `buffer_text` + `last_msg_at` so all 4 messages + audio transcription trigger 1 single LLM call.
+3. `ai_paused = true` kill-switch rule when a human agent intervenes.

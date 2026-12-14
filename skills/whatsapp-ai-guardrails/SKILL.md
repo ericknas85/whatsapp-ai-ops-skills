@@ -1,6 +1,6 @@
 ---
 name: whatsapp-ai-guardrails
-description: Designs anti-hallucination guardrails, deterministic price/catalog lookups, structured JSON routing, and safe fallback rules for WhatsApp AI agents. Use when preventing an AI customer service or sales bot from inventing prices, unauthorized discounts, PIX/installment rules, or false delivery promises.
+description: Designs anti-hallucination guardrails, deterministic price/catalog lookups, structured JSON routing, and safe fallback rules for WhatsApp AI agents. Make sure to use this skill whenever a user wants to prevent a WhatsApp AI sales or support bot from inventing prices, unauthorized discounts, PIX/installment rules, or false delivery promises.
 ---
 
 # WhatsApp AI Guardrails (`whatsapp-ai-guardrails`)
@@ -52,3 +52,16 @@ Generate 5 realistic customer test messages (e.g., asking for a 30% discount, se
 - Putting "Never hallucinate" in a system prompt without a deterministic validation layer.
 - Sending raw Markdown tables or `###` headings to WhatsApp (use plain text, short paragraphs, and `*bold*` only).
 - Allowing the bot to confirm payments without verifying via payment gateway webhook.
+
+## Bundled Templates
+
+Use `../../templates/guardrail-system-prompt.md` as the baseline strict-JSON system prompt template.
+
+## Concrete Example
+
+**User Input:** "Our WhatsApp AI promised a 20% PIX discount that does not exist and sent broken markdown tables to a customer."
+
+**Expected Output Summary:**
+1. Deterministic catalog/price lookup injected before LLM call.
+2. Strict JSON response contract (`intent`, `confidence`, `requires_human`, `reply_text`) + Make.com validation gate blocking unauthorized `%` discounts and markdown `###` headers.
+3. 5 red-team test prompts verifying safe human escalation.

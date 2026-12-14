@@ -1,6 +1,6 @@
 ---
 name: whatsapp-lgpd-compliance
-description: Audits WhatsApp AI automations, message logs, audio transcriptions, and CRM/LLM integrations against LGPD (Brazil) and GDPR privacy requirements. Use when handling sensitive customer data (CPF, medical records, PIX receipts, addresses) over WhatsApp bots and no-code pipelines.
+description: Audits WhatsApp AI automations, message logs, audio transcriptions, and CRM/LLM integrations against LGPD (Brazil) and GDPR privacy requirements. Make sure to use this skill whenever a WhatsApp workflow collects CPF, medical records, PIX receipts, addresses, or stores chat logs across Make.com, CRMs, and external LLM APIs.
 ---
 
 # WhatsApp LGPD & Privacy Compliance (`whatsapp-lgpd-compliance`)
@@ -32,3 +32,11 @@ Practical pre-production privacy audit for WhatsApp AI workflows handling custom
 1. **Data Flow & PII Inventory Table** (`Data Type` | `Sensitivity` | `Where It Flows` | `Mask/Protect Action`)
 2. **LGPD Risk Matrix** (`Risk` | `Severity` | `Required Fix Before Go-Live`)
 3. **Go-Live Privacy Checklist** (binary `[ ]` items)
+
+## Concrete Example
+
+**User Input:** "Patients send their CPF and prescription photos to our WhatsApp bot, which saves them in Google Sheets and sends them to an AI API."
+
+**Expected Output Summary:**
+1. PII Inventory flagging CPF and health prescriptions as High Sensitivity.
+2. Required fixes: strip/mask CPF before LLM prompt, disable public image URLs, use zero-training commercial API tier, enforce RBAC, and set 30-day log purge TTL.

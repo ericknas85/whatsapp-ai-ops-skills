@@ -1,6 +1,6 @@
 ---
 name: whatsapp-stack-calculator
-description: Compares WhatsApp automation architectures (Official WABA vs. Z-API vs. Evolution API) and estimates monthly Make.com operations, LLM token costs, and total cost of ownership (TCO) by message volume. Use when choosing a WhatsApp tech stack, budgeting an AI bot, or diagnosing unexpected automation bills.
+description: Compares WhatsApp automation architectures (Official WABA vs. Z-API vs. Evolution API) and estimates monthly Make.com operations, LLM token costs, and total cost of ownership (TCO) by message volume. Make sure to use this skill whenever a user asks which WhatsApp API to choose, how much an AI WhatsApp bot costs per month, or why their Make.com bill spiked.
 ---
 
 # WhatsApp Stack & Cost Calculator (`whatsapp-stack-calculator`)
@@ -44,3 +44,11 @@ Break down estimated monthly cost across:
 - Enable 10-12s message debounce/buffering (cuts Make ops by 60%+).
 - Use lightweight fast models (e.g., Gemini Flash / Claude Haiku) for routing/intent classification and reserve larger models only for complex synthesis.
 - Cap conversation history to last 6-8 turns + rolling summary.
+
+## Concrete Example
+
+**User Input:** "We handle 2,000 WhatsApp conversations/month (avg 8 messages each) with no IT team. Should we use Evolution API, Z-API, or Official WABA with Make.com?"
+
+**Expected Output Summary:**
+1. Recommendation: Z-API (inbound SMB, zero VPS maintenance) or Official WABA if outbound campaigns exist; avoid self-hosted Evolution API without IT support.
+2. TCO breakdown showing Make.com ops before vs. after 10-12s buffering (60%+ ops reduction) + Gemini Flash token cost.
