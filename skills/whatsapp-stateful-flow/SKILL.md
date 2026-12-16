@@ -1,6 +1,6 @@
 ---
 name: whatsapp-stateful-flow
-description: Architects stateful, multi-turn WhatsApp AI conversations with message buffering (debounce for fragmented messages), state machine schemas, Make.com Data Store / DB memory, and clean human handoff triggers. Make sure to use this skill whenever a user builds a WhatsApp chatbot or AI agent and needs to handle fragmented texts/audios, conversation memory, or pausing the bot when a human replies.
+description: Architects stateful WhatsApp AI conversations with 10-12s message buffering (debounce), audio transcription, Data Store schemas, and human kill-switch handoffs. Use for multi-turn bots handling fragmented messages.
 ---
 
 # WhatsApp Stateful Flow (`whatsapp-stateful-flow`)
@@ -58,3 +58,7 @@ Reference `../../templates/state-machine-schema.json` when outputting the persis
 1. Mermaid state diagram (`NEW -> QUALIFYING -> HUMAN_HANDOFF`).
 2. 10-12s debounce buffer pattern using `buffer_text` + `last_msg_at` so all 4 messages + audio transcription trigger 1 single LLM call.
 3. `ai_paused = true` kill-switch rule when a human agent intervenes.
+
+## Definition of Done
+
+Mermaid state diagram, persistent state schema (`phone`, `state`, `ai_paused`, `buffer_text`, `last_msg_at`), 10-12s debounce logic, and explicit human kill-switch triggers are all specified.

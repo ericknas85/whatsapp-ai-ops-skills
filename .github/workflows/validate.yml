@@ -1,0 +1,65 @@
+﻿name: Validate Agent Skills & Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SKILL.md frontmatter, JSON templates & internal links
+        run: |
+          python - <<'PY'
+          import os, re, json, sys
+
+          errors = []
+          skills_dir = "skills"
+          for d in sorted(os.listdir(skills_dir)):
+              sp = os.path.join(skills_dir, d, "SKILL.md")
+              if not os.path.exists(sp):
+                  errors.append(f"Missing {sp}")
+                  continue
+              txt = open(sp, encoding="utf-8").read()
+              m = re.match(r"^---\nname:\s*([a-z0-9-]+)\ndescription:\s*(.+)\n---", txt)
+              if not m or m.group(1) != d:
+                  errors.append(f"Invalid frontmatter or folder mismatch in {sp}")
+              if len(m.group(2)) > 1024 if m else False:
+                  errors.append(f"Description exceeds 1024 chars in {sp}")
+              for lm in re.findall(r"`(\.\./[^`]+)`|\]\(([^)#http][^)]+)\)", txt):
+                  rel = lm[0] or lm[1]
+                  if rel.startswith("mailto:"):
+                      continue
+                  target = os.path.normpath(os.path.join(os.path.dirname(sp), rel))
+                  if not os.path.exists(target):
+                      errors.append(f"Broken link {rel} in {sp}")
+
+          if os.path.exists("templates"):
+              for f in os.listdir("templates"):
+                  if f.endswith(".json"):
+                      try:
+                          json.load(open(os.path.join("templates", f), encoding="utf-8"))
+                      except Exception as e:
+                          errors.append(f"Invalid JSON templates/{f}: {e}")
+
+          for doc in ("README.md", "README.pt-BR.md"):
+              if not os.path.exists(doc):
+                  continue
+              rt = open(doc, encoding="utf-8").read()
+              for rel in re.findall(r"\]\(([^)#http][^)]+)\)", rt):
+                  if rel.startswith("mailto:"):
+                      continue
+                  if not os.path.exists(os.path.normpath(rel)):
+                      errors.append(f"Broken link {rel} in {doc}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("All SKILL.md files, JSON templates, and docs links are valid!")
+          PY

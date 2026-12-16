@@ -1,6 +1,6 @@
 ---
 name: whatsapp-ai-guardrails
-description: Designs anti-hallucination guardrails, deterministic price/catalog lookups, structured JSON routing, and safe fallback rules for WhatsApp AI agents. Make sure to use this skill whenever a user wants to prevent a WhatsApp AI sales or support bot from inventing prices, unauthorized discounts, PIX/installment rules, or false delivery promises.
+description: Designs anti-hallucination guardrails, deterministic price/catalog lookups, strict JSON routing, and safe human escalation for WhatsApp AI bots. Use to protect pricing, discounts, PIX/installments, and SLAs.
 ---
 
 # WhatsApp AI Guardrails (`whatsapp-ai-guardrails`)

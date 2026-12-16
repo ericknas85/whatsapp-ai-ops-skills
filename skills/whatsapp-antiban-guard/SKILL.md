@@ -1,6 +1,6 @@
 ---
 name: whatsapp-antiban-guard
-description: Audits WhatsApp automation flows, outbound campaigns, and API architectures (Official WABA vs. Z-API / Evolution API) to prevent number bans, Meta quality drops, and account suspension. Make sure to use this skill whenever a user mentions WhatsApp broadcasts, number warmup, Meta blocks, Z-API, Evolution API, or fears losing their business WhatsApp number.
+description: Audits WhatsApp automations, outbound blasts, and gateways (Official WABA vs. Z-API vs. Evolution API) to prevent Meta bans. Use for number warmup, broadcast pacing, or Meta quality drops.
 ---
 
 # WhatsApp Anti-Ban Guard (`whatsapp-antiban-guard`)

@@ -1,6 +1,6 @@
 ---
 name: whatsapp-lgpd-compliance
-description: Audits WhatsApp AI automations, message logs, audio transcriptions, and CRM/LLM integrations against LGPD (Brazil) and GDPR privacy requirements. Make sure to use this skill whenever a WhatsApp workflow collects CPF, medical records, PIX receipts, addresses, or stores chat logs across Make.com, CRMs, and external LLM APIs.
+description: Audits WhatsApp AI logs, audio transcriptions, and CRM/LLM chains against LGPD and GDPR privacy rules. Use whenever CPF, medical records, or PIX receipts pass through WhatsApp bots.
 ---
 
 # WhatsApp LGPD & Privacy Compliance (`whatsapp-lgpd-compliance`)
