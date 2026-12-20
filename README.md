@@ -14,6 +14,10 @@
 
 </div>
 
+<p align="center">
+  <img src="assets/before-after.png" alt="Before and after WhatsApp AI operations with buffering, state machine and guardrails" width="900" />
+</p>
+
 ---
 
 ## Why This Repository Exists
